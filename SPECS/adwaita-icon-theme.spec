@@ -2,13 +2,13 @@
 %global bootstrap 0
 
 Name:           adwaita-icon-theme
-Version:        3.14.1
+Version:        3.22.0
 Release:        1%{?dist}
 Summary:        Adwaita icon theme
 
 License:        LGPLv3+ or CC-BY-SA
 URL:            http://www.gnome.org
-Source0:        http://download.gnome.org/sources/adwaita-icon-theme/3.14/%{name}-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/adwaita-icon-theme/3.22/%{name}-%{version}.tar.xz
 
 BuildArch:      noarch
 
@@ -17,7 +17,6 @@ BuildRequires:  librsvg2
 %if ! 0%{bootstrap}
 BuildRequires:  /usr/bin/gtk-encode-symbolic-svg
 %endif
-BuildRequires:  /usr/bin/gtk-update-icon-cache
 
 Requires:       adwaita-cursor-theme = %{version}-%{release}
 
@@ -64,7 +63,8 @@ fi
 gtk-update-icon-cache %{_datadir}/icons/Adwaita &>/dev/null || :
 
 %files
-%doc COPYING*
+%license COPYING*
+%dir %{_datadir}/icons/Adwaita/
 %{_datadir}/icons/Adwaita/8x8/
 %{_datadir}/icons/Adwaita/16x16/
 %{_datadir}/icons/Adwaita/22x22/
@@ -76,19 +76,25 @@ gtk-update-icon-cache %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_datadir}/icons/Adwaita/96x96/
 %endif
 %{_datadir}/icons/Adwaita/256x256/
+%{_datadir}/icons/Adwaita/512x512/
 %{_datadir}/icons/Adwaita/scalable/
 %{_datadir}/icons/Adwaita/scalable-up-to-32/
 %{_datadir}/icons/Adwaita/index.theme
 %ghost %{_datadir}/icons/Adwaita/icon-theme.cache
 
 %files -n adwaita-cursor-theme
-%doc COPYING*
+%license COPYING*
+%dir %{_datadir}/icons/Adwaita/
 %{_datadir}/icons/Adwaita/cursors/
 
 %files devel
 %{_datadir}/pkgconfig/adwaita-icon-theme.pc
 
 %changelog
+* Wed Sep 21 2016 Kalev Lember <klember@redhat.com> - 3.22.0-1
+- Update to 3.22.0
+- Resolves: #1386763
+
 * Thu Oct 30 2014 Richard Hughes <rhughes@redhat.com> - 3.14.1-1
 - Update to 3.14.1
 
