@@ -2,7 +2,7 @@
 %global bootstrap 0
 
 Name:           adwaita-icon-theme
-Version:        3.22.0
+Version:        3.26.0
 Release:        1%{?dist}
 Summary:        Adwaita icon theme
 
@@ -91,6 +91,10 @@ gtk-update-icon-cache %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_datadir}/pkgconfig/adwaita-icon-theme.pc
 
 %changelog
+* Wed Oct 18 2016 Florian Müllner <fmuellner@redhat.con> - 3.26.0-1
+- Update to 3.26.0
+  Related: #1481381
+
 * Wed Sep 21 2016 Kalev Lember <klember@redhat.com> - 3.22.0-1
 - Update to 3.22.0
 - Resolves: #1386763
