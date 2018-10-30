@@ -2,13 +2,13 @@
 %global bootstrap 0
 
 Name:           adwaita-icon-theme
-Version:        3.26.0
+Version:        3.28.0
 Release:        1%{?dist}
 Summary:        Adwaita icon theme
 
 License:        LGPLv3+ or CC-BY-SA
 URL:            http://www.gnome.org
-Source0:        http://download.gnome.org/sources/adwaita-icon-theme/3.22/%{name}-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/adwaita-icon-theme/3.28/%{name}-%{version}.tar.xz
 
 BuildArch:      noarch
 
@@ -43,7 +43,7 @@ developing applications that use %{name}.
 
 %build
 %configure
-make %{?_smp_mflags}
+%make_build
 
 %install
 %make_install
@@ -91,6 +91,10 @@ gtk-update-icon-cache %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_datadir}/pkgconfig/adwaita-icon-theme.pc
 
 %changelog
+* Wed Mar 14 2018 Kalev Lember <klember@redhat.com> - 3.28.0-1
+- Update to 3.28.0
+- Resolves: #1567131
+
 * Wed Oct 18 2016 Florian Müllner <fmuellner@redhat.con> - 3.26.0-1
 - Update to 3.26.0
   Related: #1481381
