@@ -3,7 +3,7 @@
 
 Name:           adwaita-icon-theme
 Version:        3.28.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Adwaita icon theme
 
 License:        LGPLv3+ or CC-BY-SA
@@ -88,6 +88,10 @@ gtk-update-icon-cache --force %{_datadir}/icons/Adwaita &>/dev/null || :
 %{_datadir}/pkgconfig/adwaita-icon-theme.pc
 
 %changelog
+* Wed Nov 24 2021 Tomas Popela <tpopela@redhat.com> - 3.28.0-3
+- Include adwaita-icon-theme-devel in CRB
+- Resolves: #1977443
+
 * Thu Jan 10 2019 Kalev Lember <klember@redhat.com> - 3.28.0-2
 - Backport screen-shared-symbolic.svg for gnome-remote-desktop
 - Resolves: #1649759
